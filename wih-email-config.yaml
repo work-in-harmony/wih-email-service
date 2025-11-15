@@ -1,0 +1,40 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wih-email-service
+spec:
+  selector:
+    app: wih-email-service
+  ports:
+    - name: http
+      port: 8001
+      targetPort: 8001
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wih-email-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wih-email-service
+  template:
+    metadata:
+      labels:
+        app: wih-email-service
+    spec:
+      containers:
+        - name: wih-email-service
+          image: elu107/wih-email-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8001
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8001
+            initialDelaySeconds: 15
+            periodSeconds: 10

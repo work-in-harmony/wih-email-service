@@ -34,6 +34,33 @@ public class RabbitMqConfig {
         return BindingBuilder.bind(queue).to(directExchange).with(ROUTING_KEY);
     }
 
+    public static final String SUBSCRIPTION_EMAIL_QUEUE = "subscription-email-queue";
+    public static final String SUBSCRIPTION_ROUTING_KEY = "subscription.email";
+
+    @Bean
+    public Queue subscriptionQueue() {
+        return new Queue(SUBSCRIPTION_EMAIL_QUEUE);
+    }
+
+    @Bean
+    public Binding subscriptionBinding(DirectExchange directExchange) {
+        return BindingBuilder.bind(subscriptionQueue()).to(directExchange).with(SUBSCRIPTION_ROUTING_KEY);
+    }
+
+
+    public static final String PROJECT_INVITE_QUEUE = "project-invite-queue";
+    public static final String PROJECT_INVITE_ROUTING_KEY = "project.invite";
+
+    @Bean
+    public Queue projectInviteQueue() {
+        return new Queue(PROJECT_INVITE_QUEUE);
+    }
+
+    @Bean
+    public Binding projectInviteBinding(DirectExchange directExchange) {
+        return BindingBuilder.bind(projectInviteQueue()).to(directExchange).with(PROJECT_INVITE_ROUTING_KEY);
+    }
+
 //    // ✅ Add this Bean
 //    @Bean
 //    public MessageConverter jsonMessageConverter() {
